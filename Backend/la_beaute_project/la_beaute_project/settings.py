@@ -132,3 +132,6 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = 'new_app.User'
+
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
