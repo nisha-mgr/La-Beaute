@@ -4,55 +4,27 @@ from django.db import models
 
 class User(AbstractUser):
 
+    username = models.CharField(max_length=200,unique=True)
+
     ROLE_CHOICES = [
         ('CUSTOMER', 'Customer'),
         ('VENDOR', 'Vendor'),
         ('ADMIN', 'Admin'),
     ]
 
-    role = models.CharField(
-        max_length=10,
-        choices=ROLE_CHOICES,
-        default='CUSTOMER'
-    )
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='CUSTOMER')
+    phone = models.CharField(max_length=15, blank=True, null=True)
 
-    phone = models.CharField(
-        max_length=15,
-        blank=True,
-        null=True
-    )
+
+
+    shop_name = models.CharField(max_length=150, blank=True, null=True)
+    shop_address = models.TextField(blank=True, null=True)
+    registration_number = models.CharField(max_length=100, blank=True, null=True)
+    status = models.CharField(max_length=20,blank=True,null=True)
+
 
     def __str__(self):
         return self.username
-
-
-class Vendor(models.Model):
-
-    STATUS_CHOICES = [
-        ('pending', 'Pending'),
-        ('approved', 'Approved'),
-        ('rejected', 'Rejected'),
-    ]
-
-    vendor_id = models.AutoField(primary_key=True)
-
-    user = models.OneToOneField(
-        User,
-        on_delete=models.CASCADE,
-        related_name='vendor'
-    )
-
-    business_name = models.CharField(max_length=150)
-    business_address = models.TextField(blank=True)
-    registration_number = models.CharField(max_length=100, blank=True)
-    status = models.CharField(
-        max_length=20,
-        choices=STATUS_CHOICES,
-        default='pending'
-    )
-
-    def __str__(self):
-        return self.business_name
 
 
 class ServiceCategory(models.Model):
@@ -204,7 +176,7 @@ class Product(models.Model):
     product_id = models.AutoField(primary_key=True)
 
     vendor = models.ForeignKey(
-        Vendor,
+        User,
         on_delete=models.PROTECT,
         related_name='products'
     )
@@ -346,7 +318,7 @@ class OrderItem(models.Model):
     )
 
     vendor = models.ForeignKey(
-        Vendor,
+        User,
         on_delete=models.PROTECT,
         related_name='order_items'
     )

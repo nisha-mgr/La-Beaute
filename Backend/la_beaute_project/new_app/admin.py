@@ -1,9 +1,8 @@
 
 from django.contrib import admin
-
+from django.contrib.auth.admin import UserAdmin
 from .models import (
     User,
-    Vendor,
     ServiceCategory,
     Service,
     Appointment,
@@ -17,8 +16,38 @@ from .models import (
     OrderPayment,
 )
 
-admin.site.register(User)
-admin.site.register(Vendor)
+
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+
+    list_display = (
+        'username',
+        'email',
+        'role',
+        'phone',
+        'shop_name',
+        'status',
+        'is_active',
+    )
+
+    list_filter = ('role', 'status', 'is_active')
+
+    search_fields = ('username', 'email', 'shop_name')
+
+    fieldsets = UserAdmin.fieldsets + (
+        ('Additional Information', {
+            'fields': (
+                'role',
+                'phone',
+                'shop_name',
+                'shop_address',
+                'registration_number',
+                'status',
+            )
+        }),
+    )
+
+
 admin.site.register(ServiceCategory)
 admin.site.register(Service)
 admin.site.register(Appointment)
