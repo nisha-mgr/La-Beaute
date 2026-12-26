@@ -4,7 +4,7 @@ from django.db import models
 
 class User(AbstractUser):
 
-    username = models.CharField(max_length=200,unique=True)
+    username = models.CharField(max_length=200, unique=True)
 
     ROLE_CHOICES = [
         ('CUSTOMER', 'Customer'),
@@ -15,17 +15,27 @@ class User(AbstractUser):
     role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='CUSTOMER')
     phone = models.CharField(max_length=15, blank=True, null=True)
 
-
-
     shop_name = models.CharField(max_length=150, blank=True, null=True)
     shop_address = models.TextField(blank=True, null=True)
     registration_number = models.CharField(max_length=100, blank=True, null=True)
-    status = models.CharField(max_length=20,blank=True,null=True)
 
+    STATUS_CHOICES = [
+        ('PENDING', 'Pending'),
+        ('APPROVED', 'Approved'),
+        ('REJECTED', 'Rejected'),
+    ]
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        blank=True,
+        null=True
+    )
+
+    approval_remarks = models.TextField(blank=True, null=True)
 
     def __str__(self):
         return self.username
-
 
 class ServiceCategory(models.Model):
 
